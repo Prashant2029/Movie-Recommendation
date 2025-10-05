@@ -1,0 +1,59 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Profile Hero -->
+    <div class="profile-hero">
+        <div class="profile-info">
+            <img src="https://image.tmdb.org/t/p/original/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg" alt="Profile Picture">
+            <div>
+                <h2>{{ user.username }}</h2>
+                <p>{{ user.email }}</p>
+                <p>Member since: {{ user.date_joined|date:"F Y" }}</p>
+                <div class="action-buttons">
+                    <a href="{% url 'logout' %}" class="btn btn-outline-light btn-sm">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My List Section -->
+    <div class="profile-section">
+        <h3><i class="fas fa-list"></i> My List</h3>
+        <div class="row">
+            {% for movie in movies %}
+                <div class="col-md-3 mb-4">
+                    <a href="{% url 'movie_detail' movie.movie_id %}" class="text-decoration-none">
+                        <div class="movie h-100 shadow-sm position-relative">
+                            <!-- Poster -->
+                            <img src="{{ movie.poster_path }}" alt="{{ movie.original_title }}" class="img-fluid w-100 rounded">
+
+                            <!-- Overlay content -->
+                            <div class="movie-overlay">
+                                <h3 class="movie-title">{{ movie.original_title }}</h3>
+                                <div class="movie-rating">
+                                    <span class="star">★</span>
+                                    <span class="rating-number">{{ movie.vote_average }}</span>
+                                </div>
+                                <div class="genres">
+                                    {% for genre in genres %}
+                                        <span class="genre-badge">{{ genre }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            {% empty %}
+            <p>No movies in your list yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+    
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/my_list.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+    <div class="content container mt-4">
+        <h1 class="section-title">My List</h1>
+
+        {% if movies %}
+        <div class="row g-4">
+            {% for movie in movies %}
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <a href="{% url 'movie_detail' movie.movie_id %}" class="text-decoration-none">
+                    <div class="movie-card">
+                        <img src="{{ movie.poster_path }}" alt="{{ movie.original_title }}">
+                        <div class="movie-info">
+                            <h5>{{ movie.original_title }}</h5>
+                            <p>{{ movie.release_date }}</p>
+                            <p>⭐ {{ movie.vote_average }}</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>You have no movies in your list yet. Go add some!</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

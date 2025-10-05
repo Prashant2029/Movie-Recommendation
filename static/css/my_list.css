@@ -1,0 +1,75 @@
+/* Base styling */
+html, body {
+    height: 100%;
+    margin: 0;
+    background: #000;
+    color: #fff;
+    font-family: 'Open Sans', sans-serif;
+}
+
+/* Flex wrapper to push footer down */
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.content {
+    flex: 1; /* Take up remaining space */
+}
+
+/* Section title */
+.section-title {
+    color: #e50914;
+    font-family: 'Montserrat', sans-serif;
+    margin: 40px 0 20px;
+    border-bottom: 2px solid #e50914;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* Movie card */
+.movie-card {
+    background: rgba(30,30,60,0.6);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    text-align: center;
+}
+
+.movie-card img {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0;
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+/* Movie info */
+.movie-info {
+    padding: 10px;
+}
+
+.movie-info h5 {
+    color: #e50914;
+    margin-bottom: 5px;
+}
+
+.movie-info p {
+    color: #ccc;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+/* Footer */
+.site-footer {
+    background: #111;
+    color: #fff;
+    text-align: center;
+    padding: 15px 0;
+}

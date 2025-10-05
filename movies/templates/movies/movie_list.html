@@ -1,0 +1,153 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block extra_css %} 
+<link rel="stylesheet" href="{% static 'css/search.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <!-- SEARCH FORM -->
+    <div class="search-section pb-4">
+        <div class="container">
+            <form method="GET" action="">
+                <div class="row">
+
+                    <!-- Search Input -->
+                    <div class="col-md-6">
+                        <div class="search-box">
+                            <i class="bi bi-search search-icon"></i>
+                            <input class="form-control me-2 rounded-pill search-input" 
+                                   name="q" type="search" 
+                                   placeholder="Fight Club..." 
+                                   aria-label="Search"
+                                   value="{{ query }}">
+                        </div>
+                    </div>
+
+                    <!-- Sort Options -->
+                    <div class="col-md-3 mt-3 mt-md-0 position-relative">
+                        <select class="form-select rounded-pill ps-3 pe-5" name="sort">
+                            <option value="relevance" {% if sort|stringformat:"s" == "relevance" %}selected{% endif %}>Sort by Relevance</option>
+                            <option value="date" {% if sort|stringformat:"s" == "date" %}selected{% endif %}>Sort by Date</option>
+                            <option value="rating" {% if sort|stringformat:"s" == "rating" %}selected{% endif %}>Sort by Rating</option>
+                            <option value="popularity" {% if sort|stringformat:"s" == "popularity" %}selected{% endif %}>Sort by Popularity</option>
+                        </select>
+                        <i class="bi bi-chevron-down position-absolute end-0 top-50 translate-middle-y pe-4"></i>
+                    </div>
+
+                    <!-- Year Filter -->
+                    <div class="col-md-3 mt-3 mt-md-0">
+                        <select class="form-select sort-select" name="year">
+                            <option value="">All Years</option>
+                            {% for y in years %}
+                                <option value="{{ y }}" {% if year|stringformat:"s" == y|stringformat:"s" %}selected{% endif %}>{{ y }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Genre Filter -->
+                <div class="filter-section mt-4">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <input type="hidden" name="genre" id="selectedGenre" value="{{ genre }}">
+
+                            {% comment %} Loop through all genres {% endcomment %}
+                            {% for g in all_genres %}
+                                <div class="genre-tag {% if g == genre %}active{% endif %}" data-genre="{{ g }}">
+                                    {{ g|title }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+
+                <button type="submit" class="btn btn-primary mt-3">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <hr>
+
+    {% if suggested_title %}
+        <div class="alert alert-warning mt-3">
+            Did you mean 
+            <a href="?q={{ suggested_title }}&sort={{ sort }}&year={{ year }}&genre={{ genre }}">
+                {{ suggested_title }}
+            </a>?
+        </div>
+    {% endif %}
+
+
+    <!-- MOVIE GRID -->
+    <div class="row g-4">
+        {% if page_obj %}
+            {% for movie in page_obj %}
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <a href="{% url 'movie_detail' movie.movie_id %}" class="movie-link">
+                    <div class="movie-card">
+                        <div class="poster-wrapper">
+                            <img src="{{ movie.poster_path }}" alt="{{ movie.original_title }}">
+                            <div class="overlay">
+                                <div class="movie-rating">
+                                    <span class="star">★</span>
+                                    <span class="rating-number">{{ movie.vote_average }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="movie-info bg-overlay">
+                            <h3>{{ movie.original_title }}</h3>
+                            <p>{{ movie.release_date }}</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <p>No movies found for "{{ query }}".</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <nav aria-label="Page navigation" class="mt-5">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+                <li class="page-item"><a class="page-link" href="?page=1{% if query %}&q={{ query }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}{% if year %}&year={{ year }}{% endif %}{% if genre %}&genre={{ genre }}{% endif %}">First</a></li>
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}{% if year %}&year={{ year }}{% endif %}{% if genre %}&genre={{ genre }}{% endif %}">Previous</a></li>
+            {% endif %}
+            <li class="page-item disabled"><a class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</a></li>
+            {% if page_obj.has_next %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}{% if year %}&year={{ year }}{% endif %}{% if genre %}&genre={{ genre }}{% endif %}">Next</a></li>
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if query %}&q={{ query }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}{% if year %}&year={{ year }}{% endif %}{% if genre %}&genre={{ genre }}{% endif %}">Last</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const genreTags = document.querySelectorAll('.genre-tag');
+    const hiddenInput = document.getElementById('selectedGenre');
+    const form = document.querySelector('form'); 
+
+    genreTags.forEach(tag => {
+        tag.addEventListener('click', () => {
+            genreTags.forEach(t => t.classList.remove('active'));
+
+            tag.classList.add('active');
+
+            hiddenInput.value = tag.dataset.genre;
+
+            form.submit();
+        });
+    });
+});
+</script>
+
+{% endblock %}

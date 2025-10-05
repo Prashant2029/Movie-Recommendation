@@ -1,0 +1,25 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content text-center">
+            <h1>Discover Your Next Favorite Movie</h1>
+            <p>Personalized recommendations based on your taste and preferences.</p>
+            <div class="d-flex justify-content-center gap-3 mt-3">
+                <a href="{% url 'movies' %}"><button class="btn btn-primary btn-lg"><i class="fas fa-play"></i> Movies</button></a>
+                <a href="{% url 'my_bookmarks' %}"><button class="btn btn-outline-light btn-lg"><i class="bi bi-bookmark-fill"></i> View List</button></a>
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}
